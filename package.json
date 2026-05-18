@@ -1,0 +1,29 @@
+{
+  "name": "neckermann-api-automation",
+  "version": "1.0.0",
+  "description": "Enterprise API automation framework using Playwright and TypeScript.",
+  "main": "index.js",
+  "scripts": {
+    "test": "playwright test",
+    "test:api": "playwright test tests/api",
+    "test:board-basis": "playwright test tests/api/boardBasis.spec.ts",
+    "test:headed": "playwright test --headed",
+    "report": "playwright show-report"
+  },
+  "keywords": [
+    "playwright",
+    "typescript",
+    "api-testing",
+    "automation"
+  ],
+  "author": "",
+  "license": "MIT",
+  "devDependencies": {
+    "@faker-js/faker": "^9.9.0",
+    "@playwright/test": "^1.52.0",
+    "@types/node": "^22.15.18",
+    "ajv": "^8.17.1",
+    "dotenv": "^16.5.0",
+    "typescript": "^5.8.3"
+  }
+}
