@@ -1,48 +1,26 @@
-import type { JSONSchemaType } from 'ajv';
+import { z } from 'zod';
 
-export interface BoardBasisItem {
-  id: string;
-  title: string;
-  description: string;
-  boardBasis: string[];
-}
+export const boardBasisItemSchema = z
+  .object({
+    id: z.string(),
+    title: z.string(),
+    description: z.string(),
+    boardBasis: z.array(z.string())
+  })
+  .strict();
 
-export interface BoardBasisGroup {
-  boardBasis: BoardBasisItem[];
-}
+export const boardBasisGroupSchema = z
+  .object({
+    boardBasis: z.array(boardBasisItemSchema)
+  })
+  .strict();
 
-export interface BoardBasisResponse {
-  data: BoardBasisGroup;
-}
+export const boardBasisSchema = z
+  .object({
+    data: boardBasisGroupSchema
+  })
+  .strict();
 
-export const boardBasisSchema: JSONSchemaType<BoardBasisResponse> = {
-  type: 'object',
-  additionalProperties: false,
-  required: ['data'],
-  properties: {
-    data: {
-      type: 'object',
-      additionalProperties: false,
-      required: ['boardBasis'],
-      properties: {
-        boardBasis: {
-          type: 'array',
-          items: {
-            type: 'object',
-            additionalProperties: false,
-            required: ['id', 'title', 'description', 'boardBasis'],
-            properties: {
-              id: { type: 'string' },
-              title: { type: 'string' },
-              description: { type: 'string' },
-              boardBasis: {
-                type: 'array',
-                items: { type: 'string' }
-              }
-            }
-          }
-        }
-      }
-    }
-  }
-};
+export type BoardBasisItem = z.infer<typeof boardBasisItemSchema>;
+export type BoardBasisGroup = z.infer<typeof boardBasisGroupSchema>;
+export type BoardBasisResponse = z.infer<typeof boardBasisSchema>;
