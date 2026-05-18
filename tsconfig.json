@@ -13,10 +13,12 @@
     "paths": {
       "@config/*": ["config/*"],
       "@fixtures/*": ["fixtures/*"],
-      "@helpers/*": ["helpers/*"],
+      "@helpers/*": ["shared/helpers/*"],
+      "@schemas": ["schemas/index"],
       "@schemas/*": ["schemas/*"],
+      "@services": ["services/index"],
       "@services/*": ["services/*"],
-      "@utils/*": ["utils/*"]
+      "@utils/*": ["shared/utils/*"]
     },
     "outDir": "dist"
   },

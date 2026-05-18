@@ -16,7 +16,7 @@ const toBoolean = (value: string | undefined, fallback: boolean): boolean => {
 };
 
 export const env = {
-  baseUrl: process.env.BASE_URL ?? 'https://apidev.neckermanntravel.co.uk',
+  baseUrl: String(process.env.BASE_URL),
   apiTimeout: toNumber(process.env.API_TIMEOUT_MS, 30000),
   testTimeout: toNumber(process.env.TEST_TIMEOUT_MS, 60000),
   expectTimeout: toNumber(process.env.EXPECT_TIMEOUT_MS, 10000),

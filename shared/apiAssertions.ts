@@ -1,5 +1,5 @@
 import { expect, APIResponse } from '@playwright/test';
-import { SchemaValidationResult } from '@utils/schemaValidator';
+import { SchemaValidationResult } from './schemaValidator';
 
 export class ApiAssertions {
   static async expectStatus(response: APIResponse, expectedStatus: number): Promise<void> {
@@ -8,15 +8,21 @@ export class ApiAssertions {
 
   static async expectJsonContentType(response: APIResponse): Promise<void> {
     const contentType = response.headers()['content-type'] ?? '';
-    expect(contentType, 'Expected response content-type to include application/json').toContain('application/json');
+    expect(contentType, 'Expected response content-type to include application/json').toContain(
+      'application/json'
+    );
   }
 
   static expectContentType(contentType: string, expectedContentType: string): void {
-    expect(contentType, `Expected content-type to include ${expectedContentType}`).toContain(expectedContentType);
+    expect(contentType, `Expected content-type to include ${expectedContentType}`).toContain(
+      expectedContentType
+    );
   }
 
   static expectResponseTimeBelow(actualMs: number, maxMs: number): void {
-    expect(actualMs, `Expected response time ${actualMs}ms to be below ${maxMs}ms`).toBeLessThan(maxMs);
+    expect(actualMs, `Expected response time ${actualMs}ms to be below ${maxMs}ms`).toBeLessThan(
+      maxMs
+    );
   }
 
   static expectNonEmptyArray(value: unknown, fieldName: string): void {
@@ -25,7 +31,10 @@ export class ApiAssertions {
   }
 
   static expectSchemaValid(result: SchemaValidationResult): void {
-    expect(result.errors, `Schema validation errors: ${JSON.stringify(result.errors, null, 2)}`).toBeNull();
+    expect(
+      result.errors,
+      `Schema validation errors: ${JSON.stringify(result.errors, null, 2)}`
+    ).toBeNull();
     expect(result.valid, 'Expected response body to match JSON schema').toBeTruthy();
   }
 }

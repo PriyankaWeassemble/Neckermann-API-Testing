@@ -1,26 +1,20 @@
-import { z } from 'zod';
+import { arraySchema, objectSchema, stringSchema, type InferSchema } from 'shared';
 
-export const boardBasisItemSchema = z
-  .object({
-    id: z.string(),
-    title: z.string(),
-    description: z.string(),
-    boardBasis: z.array(z.string())
-  })
-  .strict();
+export const boardBasisItemSchema = objectSchema({
+  id: stringSchema(),
+  title: stringSchema(),
+  description: stringSchema(),
+  boardBasis: arraySchema(stringSchema())
+}).strict();
 
-export const boardBasisGroupSchema = z
-  .object({
-    boardBasis: z.array(boardBasisItemSchema)
-  })
-  .strict();
+export const boardBasisGroupSchema = objectSchema({
+  boardBasis: arraySchema(boardBasisItemSchema)
+}).strict();
 
-export const boardBasisSchema = z
-  .object({
-    data: boardBasisGroupSchema
-  })
-  .strict();
+export const boardBasisSchema = objectSchema({
+  data: boardBasisGroupSchema
+}).strict();
 
-export type BoardBasisItem = z.infer<typeof boardBasisItemSchema>;
-export type BoardBasisGroup = z.infer<typeof boardBasisGroupSchema>;
-export type BoardBasisResponse = z.infer<typeof boardBasisSchema>;
+export type BoardBasisItem = InferSchema<typeof boardBasisItemSchema>;
+export type BoardBasisGroup = InferSchema<typeof boardBasisGroupSchema>;
+export type BoardBasisResponse = InferSchema<typeof boardBasisSchema>;

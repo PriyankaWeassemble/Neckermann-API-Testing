@@ -1,5 +1,5 @@
 import { APIRequestContext } from '@playwright/test';
-import { BaseApi, TimedApiResponse } from '@helpers/BaseApi';
+import { BaseApi, TimedApiResponse } from 'shared';
 
 export class BoardBasisService extends BaseApi {
   private readonly endpoint = '/board-basis';

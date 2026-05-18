@@ -1,6 +1,6 @@
 import { APIRequestContext, APIResponse, request } from '@playwright/test';
 import { env } from '@config/env';
-import { logger } from '@utils/logger';
+import { logger } from './logger';
 
 export interface ApiRequestOptions {
   headers?: Record<string, string>;
@@ -55,7 +55,10 @@ export class BaseApi {
     const startedAt = performance.now();
 
     try {
-      logger.info(`API ${method} request started`, { endpoint, params: options.params });
+      logger.info(`API ${method} request started`, {
+        endpoint,
+        params: options.params
+      });
 
       const response = await this.context.fetch(endpoint, {
         method,
@@ -88,7 +91,11 @@ export class BaseApi {
     }
   }
 
-  private async logResponseBody(method: string, endpoint: string, response: APIResponse): Promise<void> {
+  private async logResponseBody(
+    method: string,
+    endpoint: string,
+    response: APIResponse
+  ): Promise<void> {
     try {
       const responseText = await response.text();
       const parsedBody = responseText ? JSON.parse(responseText) : null;

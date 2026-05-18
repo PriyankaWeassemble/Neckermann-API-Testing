@@ -1,5 +1,5 @@
 import { test as base } from '@playwright/test';
-import { BoardBasisService } from '@services/BoardBasisService';
+import { BoardBasisService } from '@services';
 
 type ApiFixtures = {
   boardBasisService: BoardBasisService;
