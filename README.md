@@ -1,38 +1,44 @@
 # Neckermann API Automation Framework
 
-Playwright + TypeScript API automation framework for `GET /board-basis`.
+Playwright + TypeScript API automation framework for validating the Neckermann
+`GET /board-basis` API.
 
 ## Tech Stack
 
 - Playwright `APIRequestContext`
 - TypeScript
 - Dotenv environment configuration
-- AJV JSON schema validation
+- Zod schema validation and type inference
 - Faker test data utility
-- Reusable service, helper, assertion, and logging layers
+- Prettier formatting
+- Reusable service, fixture, assertion, schema, and logging layers
 
 ## Folder Structure
 
 ```text
 project/
-├── tests/api/
-│   └── boardBasis.spec.ts
-├── services/
-│   └── BoardBasisService.ts
-├── utils/
-│   ├── apiAssertions.ts
-│   ├── logger.ts
-│   └── schemaValidator.ts
+├── config/
+│   └── env.ts
 ├── fixtures/
 │   └── apiFixture.ts
 ├── schemas/
-│   └── boardBasis.schema.ts
-├── config/
-│   └── env.ts
-├── helpers/
-│   └── BaseApi.ts
+│   ├── boardBasis.schema.ts
+│   └── index.ts
+├── services/
+│   ├── BoardBasisService.ts
+│   └── index.ts
+├── shared/
+│   ├── apiAssertions.ts
+│   ├── BaseApi.ts
+│   ├── base-schemas-zod.ts
+│   ├── index.ts
+│   ├── logger.ts
+│   └── schemaValidator.ts
+├── tests/api/
+│   └── boardBasis.spec.ts
 ├── playwright.config.ts
 ├── package.json
+├── package-lock.json
 ├── tsconfig.json
 ├── .env
 └── .env.example
@@ -46,10 +52,10 @@ Install dependencies:
 npm install
 ```
 
-Configure environment values in `.env`:
+Configure environment values in `.env` or copy `.env.example`:
 
 ```text
-BASE_URL=https://apidev.neckermanntravel.co.uk
+BASE_URL=API URL
 API_TIMEOUT_MS=30000
 TEST_TIMEOUT_MS=60000
 EXPECT_TIMEOUT_MS=10000
@@ -63,25 +69,43 @@ LOG_RESPONSE_BODY=true
 Run all tests:
 
 ```bash
-npx playwright test
+npm test
 ```
 
 Run API tests only:
 
 ```bash
-npx playwright test tests/api
+npm run test:api
 ```
 
 Run board basis tests:
 
 ```bash
-npx playwright test tests/api/boardBasis.spec.ts
+npm run test:board-basis
+```
+
+Run tests in headed mode:
+
+```bash
+npm run test:headed
 ```
 
 Open HTML report:
 
 ```bash
-npx playwright show-report
+npm run report
+```
+
+Check formatting:
+
+```bash
+npm run format:check
+```
+
+Apply formatting:
+
+```bash
+npm run format
 ```
 
 ## Covered Validations
@@ -89,8 +113,8 @@ npx playwright show-report
 - Status code
 - Response body structure for the live API shape: `data.boardBasis[]`
 - Required `boardBasis` fields
-- AJV schema validation
-- Response time under 3 seconds
+- Zod schema validation
+- Response time under the configured `MAX_RESPONSE_TIME_MS` threshold
 - JSON content type
 - Invalid endpoint handling
 - Invalid base URL handling
@@ -99,9 +123,13 @@ npx playwright show-report
 
 ## Framework Notes
 
-- `helpers/BaseApi.ts` centralizes request methods and timing.
+- `shared/BaseApi.ts` centralizes request methods and timing.
 - `services/BoardBasisService.ts` owns endpoint-specific API behavior.
-- `utils/apiAssertions.ts` keeps assertions reusable and readable.
-- `utils/schemaValidator.ts` wraps AJV validation.
-- `utils/logger.ts` provides consistent console logging for local and CI runs.
+- `fixtures/apiFixture.ts` creates reusable API fixtures for Playwright tests.
+- `schemas/boardBasis.schema.ts` defines Zod schemas and inferred TypeScript types.
+- `shared/apiAssertions.ts` keeps assertions reusable and readable.
+- `shared/schemaValidator.ts` wraps Zod `safeParse` validation.
+- `shared/base-schemas-zod.ts` exposes shared Zod schema helpers.
+- `shared/logger.ts` provides consistent console logging for local and CI runs.
+- `schemas/index.ts`, `services/index.ts`, and `shared/index.ts` provide barrel exports.
 - Set `LOG_RESPONSE_BODY=true` to print API response bodies in the Playwright console output.
