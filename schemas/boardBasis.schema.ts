@@ -1,48 +1,20 @@
-import type { JSONSchemaType } from 'ajv';
+import { arraySchema, objectSchema, stringSchema, type InferSchema } from '@shared';
 
-export interface BoardBasisItem {
-  id: string;
-  title: string;
-  description: string;
-  boardBasis: string[];
-}
+export const boardBasisItemSchema = objectSchema({
+  id: stringSchema(),
+  title: stringSchema(),
+  description: stringSchema(),
+  boardBasis: arraySchema(stringSchema())
+}).strict();
 
-export interface BoardBasisGroup {
-  boardBasis: BoardBasisItem[];
-}
+export const boardBasisGroupSchema = objectSchema({
+  boardBasis: arraySchema(boardBasisItemSchema)
+}).strict();
 
-export interface BoardBasisResponse {
-  data: BoardBasisGroup;
-}
+export const boardBasisSchema = objectSchema({
+  data: boardBasisGroupSchema
+}).strict();
 
-export const boardBasisSchema: JSONSchemaType<BoardBasisResponse> = {
-  type: 'object',
-  additionalProperties: false,
-  required: ['data'],
-  properties: {
-    data: {
-      type: 'object',
-      additionalProperties: false,
-      required: ['boardBasis'],
-      properties: {
-        boardBasis: {
-          type: 'array',
-          items: {
-            type: 'object',
-            additionalProperties: false,
-            required: ['id', 'title', 'description', 'boardBasis'],
-            properties: {
-              id: { type: 'string' },
-              title: { type: 'string' },
-              description: { type: 'string' },
-              boardBasis: {
-                type: 'array',
-                items: { type: 'string' }
-              }
-            }
-          }
-        }
-      }
-    }
-  }
-};
+export type BoardBasisItem = InferSchema<typeof boardBasisItemSchema>;
+export type BoardBasisGroup = InferSchema<typeof boardBasisGroupSchema>;
+export type BoardBasisResponse = InferSchema<typeof boardBasisSchema>;

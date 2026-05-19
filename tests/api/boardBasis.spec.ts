@@ -1,12 +1,9 @@
 import { faker } from '@faker-js/faker';
 import { request } from '@playwright/test';
 import { env } from '@config/env';
-import { BaseApi } from '@helpers/BaseApi';
-import { boardBasisSchema, BoardBasisResponse } from '@schemas/boardBasis.schema';
+import { ApiAssertions, BaseApi, logger, schemaValidator } from '@shared';
+import { boardBasisSchema, BoardBasisResponse } from '@schemas';
 import { test, expect } from '@fixtures/apiFixture';
-import { ApiAssertions } from '@utils/apiAssertions';
-import { logger } from '@utils/logger';
-import { schemaValidator } from '@utils/schemaValidator';
 
 test.describe('GET /board-basis API tests', () => {
   test('Verify GET /board-basis returns 200 status code', async ({ boardBasisService }) => {
@@ -90,7 +87,9 @@ test.describe('GET /board-basis negative API tests', () => {
   test('Empty response handling', async () => {
     const emptyBody = { data: { boardBasis: [] } };
 
-    expect(() => ApiAssertions.expectNonEmptyArray(emptyBody.data.boardBasis, 'data.boardBasis')).toThrow();
+    expect(() =>
+      ApiAssertions.expectNonEmptyArray(emptyBody.data.boardBasis, 'data.boardBasis')
+    ).toThrow();
   });
 
   test('Invalid content-type handling', async () => {
