@@ -1,4 +1,4 @@
-import { arraySchema, objectSchema, stringSchema, type InferSchema } from 'shared';
+import { arraySchema, objectSchema, stringSchema, type InferSchema } from '@shared';
 
 export const boardBasisItemSchema = objectSchema({
   id: stringSchema(),

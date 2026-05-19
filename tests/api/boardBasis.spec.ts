@@ -1,7 +1,7 @@
 import { faker } from '@faker-js/faker';
 import { request } from '@playwright/test';
 import { env } from '@config/env';
-import { ApiAssertions, BaseApi, logger, schemaValidator } from 'shared';
+import { ApiAssertions, BaseApi, logger, schemaValidator } from '@shared';
 import { boardBasisSchema, BoardBasisResponse } from '@schemas';
 import { test, expect } from '@fixtures/apiFixture';
 
